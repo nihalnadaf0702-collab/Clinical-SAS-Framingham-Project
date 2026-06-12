@@ -1,0 +1,15 @@
+DATA DM;
+    SET WORK.IMPORT;
+
+    USUBJID = CATS("SUB", PUT(_N_, Z4.));
+
+    IF male=1 THEN SEX='M';
+    ELSE SEX='F';
+
+    AGE = age;
+
+    KEEP USUBJID AGE SEX;
+RUN;
+
+PROC PRINT DATA=DM(OBS=10);
+RUN;
